@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>H2A2 Forever</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: 0.3s;
+    }
+    :root {
+      --bg: #f7f7f7;
+      --text: #333;
+      --card: #fff;
+    }
+    .dark {
+      --bg: #121212;
+      --text: #eee;
+      --card: #1e1e1e;
+    }
+    header, footer {
+      background: #1f4037;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    .container { padding: 20px; }
+    .album-title { font-weight: 600; margin-top: 25px; }
+    .slider {
+      display: flex;
+      overflow-x: auto;
+      gap: 15px;
+    }
+    .slider img {
+      width: 240px;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+    .login {
+      display:flex;justify-content:center;align-items:center;height:100vh;
+      background: linear-gradient(135deg,#1f4037,#99f2c8);
+    }
+    .box {
+      background: var(--card);padding:25px;border-radius:15px;width:100%;max-width:360px;text-align:center;
+    }
+    input,button {
+      width:100%;padding:12px;margin-top:10px;border-radius:10px;border:1px solid #ccc;
+    }
+    button { background:#1f4037;color:white;border:none; }
+    .topbar { display:flex;justify-content:space-between;align-items:center; }
+  </style>
+</head>
+<body>
+
+<div class="login" id="loginPage">
+  <div class="box">
+    <h2>Login Keluarga</h2>
+    <input id="user" placeholder="Nama anggota" />
+    <input id="pass" type="password" placeholder="Password" />
+    <button onclick="login()">Masuk</button>
+    <p id="err" style="color:red"></p>
+  </div>
+</div>
+
+<div id="app" style="display:none">
+<header>
+  <div class="topbar">
+    <div>H2A2 Forever</div>
+    <button onclick="toggleDark()">🌙</button>
+  </div>
+  <p>Kenangan Islami Keluarga</p>
+</header>
+
+<div class="container">
+  <h3>Upload Foto (tanpa coding)</h3>
+  <input type="file" multiple accept="image/*" onchange="upload(event)">
+  <div class="album-title">Foto Terbaru</div>
+  <div class="slider" id="gallery"></div>
+</div>
+
+<footer>&copy; 2025 H2A2 Forever</footer>
+</div>
+
+<script>
+const users = { ayah:'1234', ibu:'1234', anak:'1234' };
+
+function login(){
+  const u=user.value,p=pass.value;
+  if(users[u]===p){
+    loginPage.style.display='none';
+    app.style.display='block';
+  } else err.innerText='Login salah';
+}
+
+function toggleDark(){ document.body.classList.toggle('dark'); }
+
+function upload(e){
+  for(const f of e.target.files){
+    const img=document.createElement('img');
+    img.src=URL.createObjectURL(f);
+    gallery.appendChild(img);
+  }
+}
+
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
+
+</body>
+</html>

@@ -1,117 +1,141 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>H2A2 Forever</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-  <link rel="manifest" href="manifest.json">
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: 'Poppins', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      transition: 0.3s;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>kartu ga guna wey</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+}
+
+.box{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+    max-width:600px;
+    width:90%;
+}
+
+h1{
+    color:#e91e63;
+    margin-bottom:15px;
+}
+
+p{
+    color:#555;
+    margin-bottom:25px;
+    line-height:1.7;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+}
+
+button{
+    border:none;
+    padding:12px 25px;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:16px;
+    transition:.3s;
+}
+
+.open{
+    background:#e91e63;
+    color:white;
+}
+
+.open:hover{
+    background:#d81b60;
+}
+
+.ignore{
+    background:#ddd;
+}
+
+.ignore:hover{
+    background:#ccc;
+}
+
+.hidden{
+    display:none;
+}
+
+.card{
+    animation:fadeIn .8s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
     }
-    :root {
-      --bg: #f7f7f7;
-      --text: #333;
-      --card: #fff;
+    to{
+        opacity:1;
+        transform:translateY(0);
     }
-    .dark {
-      --bg: #121212;
-      --text: #eee;
-      --card: #1e1e1e;
-    }
-    header, footer {
-      background: #1f4037;
-      color: white;
-      text-align: center;
-      padding: 20px;
-    }
-    .container { padding: 20px; }
-    .album-title { font-weight: 600; margin-top: 25px; }
-    .slider {
-      display: flex;
-      overflow-x: auto;
-      gap: 15px;
-    }
-    .slider img {
-      width: 240px;
-      height: 170px;
-      object-fit: cover;
-      border-radius: 15px;
-    }
-    .login {
-      display:flex;justify-content:center;align-items:center;height:100vh;
-      background: linear-gradient(135deg,#1f4037,#99f2c8);
-    }
-    .box {
-      background: var(--card);padding:25px;border-radius:15px;width:100%;max-width:360px;text-align:center;
-    }
-    input,button {
-      width:100%;padding:12px;margin-top:10px;border-radius:10px;border:1px solid #ccc;
-    }
-    button { background:#1f4037;color:white;border:none; }
-    .topbar { display:flex;justify-content:space-between;align-items:center; }
-  </style>
+}
+</style>
 </head>
 <body>
 
-<div class="login" id="loginPage">
-  <div class="box">
-    <h2>Login Keluarga</h2>
-    <input id="user" placeholder="Nama anggota" />
-    <input id="pass" type="password" placeholder="Password" />
-    <button onclick="login()">Masuk</button>
-    <p id="err" style="color:red"></p>
-  </div>
+<!-- Halaman Awal -->
+<div class="box" id="welcomeBox">
+    <h1>buka cpt</h1>
+    <p>
+       ril buatan ziyyan no fake fake, kao hina kao tai
+    </p>
+
+    <div class="buttons">
+        <button class="ignore" onclick="ignoreCard()">kiri</button>
+        <button class="open" onclick="openCard()">kanan</button>
+    </div>
 </div>
 
-<div id="app" style="display:none">
-<header>
-  <div class="topbar">
-    <div>H2A2 Forever</div>
-    <button onclick="toggleDark()">🌙</button>
-  </div>
-  <p>Kenangan Islami Keluarga</p>
-</header>
+<!-- Kartu Ucapan -->
+<div class="box card hidden" id="thankYouCard">
+    <h1>gada apa apanya pok</h1>
 
-<div class="container">
-  <h3>Upload Foto (tanpa coding)</h3>
-  <input type="file" multiple accept="image/*" onchange="upload(event)">
-  <div class="album-title">Foto Terbaru</div>
-  <div class="slider" id="gallery"></div>
-</div>
+    <p>
+       ini kita beneran lulus gasi?
+    
+    </p>
 
-<footer>&copy; 2025 H2A2 Forever</footer>
+    <p>
+        kalo lulus anjay gasi, tapi ga sekelas lagi huhu😔😭😔😔😔😔😔😔😔😔😔😔😔😔😔😔😔😔😔😔😔😔😔😔😔😔😔😔😔😔😔😔😔😔😔  </p>
+
+    <h3>gabut pok <h3>
 </div>
 
 <script>
-const users = { ayah:'1234', ibu:'1234', anak:'1234' };
-
-function login(){
-  const u=user.value,p=pass.value;
-  if(users[u]===p){
-    loginPage.style.display='none';
-    app.style.display='block';
-  } else err.innerText='Login salah';
+function openCard(){
+    document.getElementById("welcomeBox").classList.add("hidden");
+    document.getElementById("thankYouCard").classList.remove("hidden");
 }
 
-function toggleDark(){ document.body.classList.toggle('dark'); }
-
-function upload(e){
-  for(const f of e.target.files){
-    const img=document.createElement('img');
-    img.src=URL.createObjectURL(f);
-    gallery.appendChild(img);
-  }
-}
-
-if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('sw.js');
+function ignoreCard(){
+    alert("si bgst gamau buka tai");
 }
 </script>
 
